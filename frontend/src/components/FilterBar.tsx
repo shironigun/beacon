@@ -101,7 +101,7 @@ export function FilterBar(props: { fapi: FilterApi; settings: Settings; showing:
   const isSticky = props.sticky !== false;
 
   return (
-    <div className={`${isSticky ? "sticky top-0 z-20 bg-[var(--bg)]/95 backdrop-blur" : "bg-[var(--surface-2)]"} border-b border-[var(--border)]`}>
+    <div data-tour="filters" className={`${isSticky ? "sticky top-0 z-20 bg-[var(--bg)]/95 backdrop-blur" : "bg-[var(--surface-2)]"} border-b border-[var(--border)]`}>
       <div className="w-full px-4 py-2.5 flex items-center gap-3">
         {/* Filters trigger + popover */}
         <div className="relative shrink-0" ref={ref}>

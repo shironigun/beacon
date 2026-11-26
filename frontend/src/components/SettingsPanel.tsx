@@ -37,7 +37,7 @@ import LockIcon from "@mui/icons-material/LockOutlined";
 import FileDownloadIcon from "@mui/icons-material/FileDownloadOutlined";
 import FileUploadIcon from "@mui/icons-material/FileUploadOutlined";
 
-type TabKey = "connection" | "roster" | "work" | "features" | "products" | "ai" | "usage" | "users";
+export type TabKey = "connection" | "roster" | "work" | "features" | "products" | "ai" | "usage" | "users";
 
 // A raised card grouping one set of settings. Sits on the recessed content pane.
 function Panel(props: { title?: string; desc?: string; children: React.ReactNode }) {
@@ -72,6 +72,8 @@ export function SettingsPanel(props: {
   onRefreshed: () => void;
   isAdmin: boolean;
   currentUser: string;
+  demo?: boolean; // sample-data demo: changes apply in memory only, no API calls
+  tab?: TabKey; // lets the guided tour open a specific tab
 }) {
   // Local working copy; committed only on Save.
   const [draft, setDraft] = useState<Settings>(() => structuredClone(props.settings));
@@ -80,7 +82,10 @@ export function SettingsPanel(props: {
   const [msg, setMsg] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [fullscreen, setFullscreen] = useState(false);
-  const [tab, setTab] = useState<TabKey>("connection");
+  const [tab, setTab] = useState<TabKey>(props.tab ?? "connection");
+  useEffect(() => {
+    if (props.tab) setTab(props.tab);
+  }, [props.tab]);
   const fileInput = useRef<HTMLInputElement>(null);
   const isAdmin = props.isAdmin;
 
@@ -125,6 +130,12 @@ export function SettingsPanel(props: {
     setSaving(true);
     setErr(null);
     setMsg(null);
+    if (props.demo) {
+      props.onSaved(draft);
+      setMsg("Applied to this demo only. Nothing is saved.");
+      setSaving(false);
+      return;
+    }
     try {
       const saved = await api.putSettings(draft);
       props.onSaved(saved);
@@ -203,6 +214,10 @@ export function SettingsPanel(props: {
   const test = async () => {
     setErr(null);
     setMsg(null);
+    if (props.demo) {
+      setMsg(`Demo connection OK (${(props.snapshot?.ticketCount ?? 0).toLocaleString()} items visible).`);
+      return;
+    }
     try {
       const res = await api.testConnection();
       setMsg(res.ok ? `Connection OK${res.count != null ? ` (${res.count} items visible)` : ""}.` : res.detail ?? "Failed.");
@@ -248,10 +263,12 @@ export function SettingsPanel(props: {
           <div className="flex items-center gap-2 flex-wrap justify-end">
             {(msg || err) && <span className={`text-xs ${err ? "text-[var(--open)]" : "text-[var(--closed)]"}`}>{err ?? msg}</span>}
             <Button onClick={test}>Test</Button>
-            <Button onClick={refresh} disabled={refreshing}>
-              <RefreshIcon fontSize="small" /> {refreshing ? "Refreshing…" : "Refresh from ADO"}
-            </Button>
-            <Button variant="primary" onClick={save} disabled={saving}>
+            {!props.demo && (
+              <Button onClick={refresh} disabled={refreshing}>
+                <RefreshIcon fontSize="small" /> {refreshing ? "Refreshing…" : "Refresh from ADO"}
+              </Button>
+            )}
+            <Button variant="primary" onClick={save} disabled={saving} data-tour="settings-save">
               <SaveIcon fontSize="small" /> {saving ? "Saving…" : "Save"}
             </Button>
             <Button variant="ghost" onClick={exportSettings} title="Export settings (backup, no secrets)">
@@ -283,6 +300,7 @@ export function SettingsPanel(props: {
             {TABS.map((t) => (
               <button
                 key={t.key}
+                data-tour={`settings-${t.key}`}
                 onClick={() => setTab(t.key)}
                 className={`flex items-center gap-2.5 px-3 py-2 rounded-md text-sm text-left transition-colors ${
                   tab === t.key
@@ -569,7 +587,7 @@ export function SettingsPanel(props: {
                         Uses the Claude Code CLI already installed and signed in on this machine — no API key needed. Make sure <code>{draft.ai.cliPath || "claude"}</code> runs from a terminal first.
                       </p>
                     )}
-                    <AiKeyChecker />
+                    {!props.demo && <AiKeyChecker />}
                   </Panel>
 
                   <Panel title="Model & reasoning">

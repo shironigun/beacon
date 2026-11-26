@@ -49,6 +49,7 @@ export function SideNav(props: {
           return (
             <button
               key={id}
+              data-tour={`nav-${id}`}
               onClick={() => onNavigate(id)}
               className={`flex items-center gap-2.5 px-3 py-2 text-sm rounded-md transition-colors text-left w-full ${
                 isActive

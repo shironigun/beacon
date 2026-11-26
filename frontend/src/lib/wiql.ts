@@ -2,6 +2,7 @@
 // ADO gotchas: ClosedDate can't appear in WHERE (TF51535) — use State + StateChangeDate; and
 // WIQL dates are date-precision only (no time component).
 
+import { isDemo } from "../state/bootData";
 import type { Filters, Settings } from "../types";
 
 function q(s: string): string {
@@ -100,13 +101,16 @@ export function buildWiql(
   );
 }
 
-export function adoWorkItemUrl(settings: Settings, id: number): string {
+// No links in the demo: its organization is fictional.
+export function adoWorkItemUrl(settings: Settings, id: number): string | undefined {
+  if (isDemo()) return undefined;
   const org = settings.ado.organization;
   const project = encodeURIComponent(settings.ado.project);
   return `https://dev.azure.com/${org}/${project}/_workitems/edit/${id}`;
 }
 
-export function adoBoardQueryUrl(settings: Settings): string {
+export function adoBoardQueryUrl(settings: Settings): string | undefined {
+  if (isDemo()) return undefined;
   const org = settings.ado.organization;
   const project = encodeURIComponent(settings.ado.project);
   return `https://dev.azure.com/${org}/${project}/_queries`;

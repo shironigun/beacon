@@ -58,6 +58,12 @@ def login(body: dict):
     return {"token": token, "user": {"username": u["username"], "role": u["role"], "isAdmin": u["role"] == "admin"}}
 
 
+@app.get("/api/health")
+def health():
+    """Public liveness check for hosts' health probes (no auth, no ADO or DB calls)."""
+    return {"ok": True}
+
+
 @app.get("/api/auth/me")
 def me(user: dict = Depends(require_user)):
     return {"username": user.get("sub"), "role": user.get("role"), "isAdmin": user.get("role") == "admin"}

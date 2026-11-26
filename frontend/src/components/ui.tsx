@@ -3,9 +3,9 @@
 
 import React from "react";
 
-export function Card(props: { title?: string; right?: React.ReactNode; className?: string; children: React.ReactNode }) {
+export function Card(props: { title?: string; right?: React.ReactNode; className?: string; tour?: string; children: React.ReactNode }) {
   return (
-    <section className={`card p-4 ${props.className ?? ""}`}>
+    <section className={`card p-4 ${props.className ?? ""}`} data-tour={props.tour}>
       {(props.title || props.right) && (
         <header className="flex items-center justify-between mb-3">
           {props.title && <h2 className="text-sm font-semibold text-[var(--fg)]">{props.title}</h2>}

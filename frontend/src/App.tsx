@@ -6,7 +6,10 @@ import { assessHealth, FreshnessBadge, HealthBanner } from "./components/DataHea
 import { useSnapshot } from "./state/useSnapshot";
 import { useFilters } from "./state/useFilters";
 import { useRoute } from "./state/useRoute";
-import { bootData, isExport } from "./state/bootData";
+import { bootData, DEMO_SETTING, exitDemo, isDemo, isExport } from "./state/bootData";
+import { simulateRefresh } from "./demo/demoData";
+import { HelpMenu, Tour, WelcomeChoice, type TourStep } from "./components/Tour";
+import type { TabKey } from "./components/SettingsPanel";
 import { api, type AuthUser } from "./lib/api";
 import { applyFilters, byFeature, byMember, filterByProducts, pickGrain, summarize, ticketSignature, trend } from "./lib/metrics";
 import { Button, Card } from "./components/ui";
@@ -52,6 +55,7 @@ function useDarkMode(): [boolean, () => void] {
 
 export default function App() {
   const exportMode = isExport();
+  const demo = isDemo();
   const [user, setUser] = useState<AuthUser | null>(null);
   const [authChecked, setAuthChecked] = useState(exportMode);
   const app = useSnapshot(exportMode || !!user);
@@ -68,6 +72,10 @@ export default function App() {
   );
   const [adoStatus, setAdoStatus] = useState<AdoStatus | null>(null);
   const [finishedJob, setFinishedJob] = useState<RefreshJob | null>(null);
+  const [tourAt, setTourAt] = useState<number | null>(null);
+  const [settingsTab, setSettingsTab] = useState<TabKey | undefined>(undefined);
+  // Welcome choice (tour or explore): every time the demo opens, and on a user's first login.
+  const [welcome, setWelcome] = useState(demo);
 
   const settings = app.settings;
   const snapshot = app.snapshot;
@@ -81,11 +89,13 @@ export default function App() {
 
   // Shared background refresh: whoever started it, every open dashboard follows its progress and
   // reloads the data when it finishes.
-  const refreshJob = useRefreshJob(!exportMode && !!user, (job) => {
+  const liveJob = useRefreshJob(!exportMode && !!user, (job) => {
     setFinishedJob(job);
     reloadStatus();
     if (job.state === "done") app.reloadSnapshot();
   });
+  const [demoJob, setDemoJob] = useState<RefreshJob | null>(null);
+  const refreshJob = demo ? demoJob : liveJob;
   const refreshing = refreshJob?.state === "running";
   const closeToast = useCallback(() => setFinishedJob(null), []);
 
@@ -116,7 +126,7 @@ export default function App() {
   );
 
   useEffect(() => {
-    if (exportMode) return;
+    if (exportMode || DEMO_SETTING === "only") return; // "only" builds have no backend
     let cancelled = false;
     api
       .me()
@@ -131,6 +141,57 @@ export default function App() {
     };
   }, [exportMode]);
 
+  // shortcut: "tour seen" is remembered per browser; move it to the user record if people
+  // switch devices often.
+  const seenKey = user ? `beacon-tour-seen:${user.username}` : null;
+  useEffect(() => {
+    if (!seenKey) return;
+    try {
+      if (!localStorage.getItem(seenKey)) setWelcome(true);
+    } catch {
+      /* storage blocked: skip the welcome rather than nag on every load */
+    }
+  }, [seenKey]);
+  const dismissWelcome = (tour: boolean) => {
+    setWelcome(false);
+    try {
+      if (seenKey) localStorage.setItem(seenKey, "1");
+    } catch {
+      /* ignore */
+    }
+    if (tour) setTourAt(0);
+  };
+  const onTourStep = (s: TourStep) => {
+    if (s.route) navigate(s.route);
+    setSettingsTab(s.settings);
+    setShowSettings(!!s.settings);
+  };
+  const closeTour = () => {
+    setTourAt(null);
+    setShowSettings(false);
+  };
+  const openSettings = () => {
+    setSettingsTab(undefined);
+    setShowSettings(true);
+  };
+  const tourLayer = (
+    <>
+      {welcome && (
+        <WelcomeChoice
+          title={demo ? "Welcome to the Beacon demo" : `Welcome to Beacon${user ? `, ${user.username}` : ""}`}
+          body={
+            demo
+              ? "This is a fictional support team's board with sample data. Take a two-minute guided tour of setup and every module, or explore on your own."
+              : "Take a quick guided tour of setup and every module, or explore on your own."
+          }
+          onTour={() => dismissWelcome(true)}
+          onExplore={() => dismissWelcome(false)}
+        />
+      )}
+      {tourAt != null && <Tour at={tourAt} onAt={setTourAt} onStep={onTourStep} onClose={closeTour} />}
+    </>
+  );
+
   const logout = () => {
     api.logout();
     setUser(null);
@@ -143,6 +204,13 @@ export default function App() {
 
   const doRefresh = async () => {
     setFinishedJob(null);
+    if (demo) {
+      simulateRefresh(snapshot?.ticketCount ?? 0, snapshot?.generatedAt ?? null, (job) => {
+        setDemoJob(job);
+        if (job.state !== "running") setFinishedJob(job);
+      });
+      return;
+    }
     try {
       await api.startRefresh(); // useRefreshJob picks it up and shows progress
     } catch (e) {
@@ -151,11 +219,14 @@ export default function App() {
   };
 
   // ---- gates ----
+  if (!exportMode && DEMO_SETTING === "only") {
+    return <Login onLoggedIn={setUser} demo="only" />;
+  }
   if (!exportMode && !authChecked) {
     return <Centered>Loading…</Centered>;
   }
   if (!exportMode && !user) {
-    return <Login onLoggedIn={setUser} />;
+    return <Login onLoggedIn={setUser} demo={DEMO_SETTING} />;
   }
   if (app.loading) {
     return <Centered>Loading…</Centered>;
@@ -177,7 +248,7 @@ export default function App() {
         <Header
           dark={dark}
           toggleDark={toggleDark}
-          onSettings={() => setShowSettings(true)}
+          onSettings={openSettings}
           exportMode={exportMode}
           user={user}
           effectiveAdmin={effectiveAdmin}
@@ -189,8 +260,10 @@ export default function App() {
           filters={fapi.filters}
           ai={null}
           stale={health.stale}
+        demo={demo}
+        onHelp={setTourAt}
         />
-        <HealthBanner health={health} isAdmin={effectiveAdmin} onSettings={() => setShowSettings(true)} />
+        <HealthBanner health={health} isAdmin={effectiveAdmin} onSettings={openSettings} />
         <EmptyState
           title="No data yet"
           action={
@@ -210,9 +283,12 @@ export default function App() {
             onRefreshed={() => { app.reloadSnapshot(); reloadStatus(); }}
             isAdmin={effectiveAdmin}
             currentUser={user?.username ?? ""}
+          demo={demo}
+          tab={settingsTab}
           />
         )}
         {finishedJob && <RefreshToast job={finishedJob} onClose={closeToast} />}
+        {tourLayer}
       </>
     );
   }
@@ -222,7 +298,7 @@ export default function App() {
       <Header
         dark={dark}
         toggleDark={toggleDark}
-        onSettings={() => setShowSettings(true)}
+        onSettings={openSettings}
         exportMode={exportMode}
         user={user}
         effectiveAdmin={effectiveAdmin}
@@ -235,8 +311,10 @@ export default function App() {
         ai={aiState?.result ?? null}
         generatedAt={snapshot.generatedAt}
         stale={health.stale}
+        demo={demo}
+        onHelp={setTourAt}
       />
-      {!exportMode && <HealthBanner health={health} isAdmin={effectiveAdmin} onSettings={() => setShowSettings(true)} />}
+      {!exportMode && <HealthBanner health={health} isAdmin={effectiveAdmin} onSettings={openSettings} />}
 
       <div className="flex flex-1 min-h-0">
         <SideNav
@@ -254,11 +332,11 @@ export default function App() {
             <div className="flex flex-col">
               <FilterBar fapi={fapi} settings={settings} showing={productFiltered.length} total={snapshot.tickets.length} />
               <div className="px-4 py-5 flex flex-col gap-5">
-              <div className={health.stale ? "opacity-75" : ""} title={health.stale ? "May be out of date" : undefined}>
+              <div data-tour="stats" className={health.stale ? "opacity-75" : ""} title={health.stale ? "May be out of date" : undefined}>
                 <StatTiles summary={summary} />
               </div>
               {settings.products && settings.products.length > 0 && (
-                <Card title="By product">
+                <Card title="By product" tour="products">
                   <ProductStats
                     tickets={filtered}
                     products={settings.products}
@@ -273,19 +351,19 @@ export default function App() {
                   />
                 </Card>
               )}
-              <Card title="Created vs closed" right={<WiqlPopover filters={fapi.filters} settings={settings} />}>
+              <Card title="Created vs closed" tour="trend" right={<WiqlPopover filters={fapi.filters} settings={settings} />}>
                 <TrendChart points={trendPoints} grain={grain} />
               </Card>
               <div className="grid lg:grid-cols-2 gap-5">
-                <Card title="By member" right={<WiqlPopover filters={fapi.filters} settings={settings} />}>
+                <Card title="By member" tour="members" right={<WiqlPopover filters={fapi.filters} settings={settings} />}>
                   <MemberTable rows={members} role={fapi.filters.role} tickets={productFiltered} settings={settings} />
                 </Card>
-                <Card title="By feature area">
+                <Card title="By feature area" tour="features">
                   <FeatureBars rows={features} tickets={productFiltered} settings={settings} />
                 </Card>
               </div>
               <footer className="text-center text-xs text-[var(--muted)] py-2">
-                Beacon · {exportMode ? "exported report" : "live dashboard"}
+                Beacon · {demo ? "interactive demo with sample data" : exportMode ? "exported report" : "live dashboard"}
                 {bootData()?.exportedAt ? ` · exported ${new Date(bootData()!.exportedAt!).toLocaleString("en-US")}` : ""}
               </footer>
               </div>
@@ -345,9 +423,12 @@ export default function App() {
           onRefreshed={() => { app.reloadSnapshot(); reloadStatus(); }}
           isAdmin={effectiveAdmin}
           currentUser={user?.username ?? ""}
+          demo={demo}
+          tab={settingsTab}
         />
       )}
       {finishedJob && <RefreshToast job={finishedJob} onClose={closeToast} />}
+      {tourLayer}
     </div>
   );
 }
@@ -368,21 +449,29 @@ function Header(props: {
   ai: import("./types").AiResult | null;
   generatedAt?: string;
   stale: boolean;
+  demo?: boolean;
+  onHelp: (step: number) => void;
 }) {
   const running = props.refreshJob?.state === "running";
   return (
     <header className="border-b border-[var(--border)] bg-[var(--surface)] shrink-0">
       <div className="w-full px-4 py-2 flex items-center gap-2 justify-end">
         {props.generatedAt && (
-          <span className="mr-auto">
+          <span className="mr-auto" data-tour="freshness">
             <FreshnessBadge generatedAt={props.generatedAt} stale={props.stale} />
           </span>
         )}
         {!props.exportMode && running && props.refreshJob?.startedBy && props.refreshJob.startedBy !== props.user?.username && (
           <span className="text-xs text-[var(--muted)] whitespace-nowrap">started by {props.refreshJob.startedBy}</span>
         )}
-        {!props.exportMode && (
+        {props.demo && (
+          <span className="text-xs font-medium px-2 py-0.5 rounded-full whitespace-nowrap" style={{ background: "color-mix(in srgb, var(--primary) 15%, transparent)", color: "var(--primary)" }} title="Fictional sample data. Nothing here is real.">
+            Demo · sample data
+          </span>
+        )}
+        {(!props.exportMode || props.demo) && (
           <Button
+            data-tour="refresh"
             onClick={props.onRefresh}
             disabled={running}
             title="Re-pull the latest tickets from Azure DevOps and rebuild the snapshot"
@@ -391,7 +480,11 @@ function Header(props: {
             <span className="tabular-nums whitespace-nowrap">{refreshLabel(props.refreshJob)}</span>
           </Button>
         )}
-        {!props.exportMode && <ExportButton filters={props.filters} ai={props.ai} />}
+        {!props.exportMode && (
+          <span data-tour="export">
+            <ExportButton filters={props.filters} ai={props.ai} />
+          </span>
+        )}
         {!props.exportMode && props.user && (
           <>
             <span className="text-xs text-[var(--muted)] whitespace-nowrap ml-1">
@@ -412,10 +505,16 @@ function Header(props: {
             </Button>
           </>
         )}
+        {props.demo && (
+          <Button variant="ghost" onClick={exitDemo} title="Leave the demo">
+            <LogoutIcon fontSize="small" /> Exit demo
+          </Button>
+        )}
         <Button variant="ghost" onClick={props.toggleDark} title="Toggle theme">
           {props.dark ? <LightModeIcon fontSize="small" /> : <DarkModeIcon fontSize="small" />}
         </Button>
-        {!props.exportMode && (
+        {(!props.exportMode || props.demo) && <HelpMenu onStart={props.onHelp} />}
+        {(!props.exportMode || props.demo) && (
           <Button variant="ghost" onClick={props.onSettings} title="Settings">
             <SettingsIcon fontSize="small" /> Settings
           </Button>

@@ -8,3 +8,5 @@ __pycache__/
 # node
 frontend/node_modules/
 frontend/tsconfig.tsbuildinfo
+# local env overrides (Vite)
+*.local

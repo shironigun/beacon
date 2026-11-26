@@ -11,7 +11,8 @@ export interface BootData {
   filters: Partial<Filters> | null;
   ai: AiResult | null;
   exportedAt: string | null;
-  mode: "export";
+  // "export": a downloaded report. "demo": the sample-data demo (see demo/demoData.ts).
+  mode: "export" | "demo";
 }
 
 declare global {
@@ -24,4 +25,17 @@ export function bootData(): BootData | null {
   return typeof window !== "undefined" && window.__BEACON_DATA__ ? window.__BEACON_DATA__ : null;
 }
 
+// True for both a downloaded export and the demo: either way the app runs read-only from
+// embedded data and never calls the API.
 export const isExport = (): boolean => bootData() !== null;
+export const isDemo = (): boolean => bootData()?.mode === "demo";
+
+// Build-time demo setting (VITE_DEMO). Unknown values mean "off".
+export const DEMO_SETTING: "off" | "on" | "only" =
+  import.meta.env.VITE_DEMO === "on" || import.meta.env.VITE_DEMO === "only" ? import.meta.env.VITE_DEMO : "off";
+
+// The demo runs at ?demo. Leaving it reloads the page without the flag.
+export const demoRequested = (): boolean =>
+  DEMO_SETTING !== "off" && new URLSearchParams(window.location.search).has("demo");
+export const enterDemo = () => window.location.assign(`${window.location.pathname}?demo`);
+export const exitDemo = () => window.location.assign(window.location.pathname);
