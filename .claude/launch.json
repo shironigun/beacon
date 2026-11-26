@@ -1,0 +1,19 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "Beacon Backend",
+      "runtimeExecutable": "backend\\.venv\\Scripts\\python.exe",
+      "runtimeArgs": ["-m", "uvicorn", "app.main:app", "--host", "127.0.0.1", "--port", "4317", "--app-dir", "backend"],
+      "port": 4317,
+      "autoPort": false
+    },
+    {
+      "name": "Beacon Frontend (dev)",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--prefix", "frontend"],
+      "port": 5173,
+      "url": "http://localhost:5173"
+    }
+  ]
+}

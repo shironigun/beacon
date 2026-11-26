@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+/* Beacon design tokens. Light by default; dark applied via .dark on <html>. */
+:root {
+  color-scheme: light; /* native controls (checkbox, date picker, scrollbars) render light */
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #f0f2f5;
+  --border: #dde1e7;
+  --fg: #121c2d;
+  --muted: #5b6675;
+  --primary: #1565c0;
+  --primary-fg: #ffffff;
+  --open: #ef6c00;
+  --closed: #2e7d32;
+  --accent: #6a1b9a;
+}
+
+:root.dark {
+  color-scheme: dark; /* native controls follow dark mode */
+  --bg: #0f141b;
+  --surface: #171e28;
+  --surface-2: #1e2733;
+  --border: #2b3543;
+  --fg: #e7ecf2;
+  --muted: #93a1b3;
+  --primary: #4c9be8;
+  --primary-fg: #0f141b;
+  --open: #ffa657;
+  --closed: #5bc873;
+  --accent: #c58af9;
+}
+
+/* Form controls follow the theme: checkboxes/radios take the brand color, and inputs use our
+   tokens so nothing falls back to a system look. */
+input[type="checkbox"], input[type="radio"] { accent-color: var(--primary); }
+input, select, textarea { color-scheme: inherit; }
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Categorical palette for charts (dataviz-aligned, colorblind-aware ordering). */
+.beacon-palette {
+  --c0: #1565c0;
+  --c1: #2e7d32;
+  --c2: #ef6c00;
+  --c3: #6a1b9a;
+  --c4: #00838f;
+  --c5: #c62828;
+  --c6: #558b2f;
+  --c7: #4527a0;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+/* Indeterminate refresh bar (RefreshProgress.tsx) */
+@keyframes beacon-indeterminate {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(300%); }
+}
+.beacon-indeterminate { animation: beacon-indeterminate 1.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .beacon-indeterminate { animation: none; width: 100%; opacity: 0.5; }
+}

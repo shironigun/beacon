@@ -1,0 +1,21 @@
+# Local dev Postgres for Beacon (optional: without BEACON_DATABASE_URL Beacon uses data/*.json).
+#   docker compose -f docker-compose.dev.yml up -d
+# Then copy backend/.env.example to backend/.env. Port 5434 avoids other local Postgres on 5432/5433;
+# change BEACON_DB_PORT here and in .env together if it clashes.
+# Dev-only credentials for a container bound to your machine; never reuse them anywhere hosted.
+services:
+  beacon-db:
+    image: postgres:16
+    container_name: beacon-postgres
+    environment:
+      POSTGRES_USER: beacon
+      POSTGRES_PASSWORD: beacon_dev
+      POSTGRES_DB: beacon
+    ports:
+      - "127.0.0.1:${BEACON_DB_PORT:-5434}:5432"
+    volumes:
+      - beacon_pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  beacon_pgdata:
