@@ -1,4 +1,7 @@
-# Beacon
+# Beacon handbook
+
+How to run, configure, export, deploy and secure Beacon. For what Beacon is and how it works, see the
+[README](../README.md).
 
 A performance dashboard and report generator for a support board in **Azure DevOps** (any
 project and area path you configure). Beacon pulls the whole board once, then lets you
@@ -59,7 +62,7 @@ and persisted.
   so the section never blocks the dashboard.
 
 Each card has a **Show WIQL** button that emits the exact Azure DevOps query behind its
-numbers. See [`docs/QUERIES.md`](docs/QUERIES.md) for the five common "how do I run this"
+numbers. See [`QUERIES.md`](QUERIES.md) for the five common "how do I run this"
 questions and their queries.
 
 ## Exporting
@@ -104,7 +107,7 @@ into an exported report.
 
 ## Deploying
 
-Hosting setup is in [docs/DEPLOY.md](docs/DEPLOY.md). Any host that runs a Python web app
+Hosting setup is in [DEPLOY.md](DEPLOY.md). Any host that runs a Python web app
 plus Postgres works.
 
 ### Database (Postgres)

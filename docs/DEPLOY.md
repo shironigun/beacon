@@ -1,7 +1,7 @@
 # Deploying Beacon
 
 Beacon is one FastAPI service that serves the API and the prebuilt React bundle
-(`frontend/dist`, committed), plus a Postgres database (see Database in the README).
+(`frontend/dist`, committed), plus a Postgres database (see [Database](handbook.md#database-postgres) in the handbook).
 
 ## Public demo on Render
 
