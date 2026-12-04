@@ -7,7 +7,7 @@ import { useState } from "react";
 import { api, type AuthUser } from "../lib/api";
 import { enterDemo } from "../state/bootData";
 import { Button, inputClass } from "./ui";
-import InsightsIcon from "@mui/icons-material/Insights";
+import BeaconMark from "./BeaconMark";
 import BarChartIcon from "@mui/icons-material/BarChart";
 import SearchIcon from "@mui/icons-material/Search";
 import AutoAwesomeIcon from "@mui/icons-material/AutoAwesome";
@@ -45,7 +45,7 @@ export function Login(props: { onLoggedIn: (u: AuthUser) => void; demo?: "off" |
   const pitch = (
     <div className="flex flex-col gap-6 max-w-lg">
       <div className="flex items-center gap-2">
-        <InsightsIcon style={{ color: "var(--primary)", fontSize: 32 }} />
+        <BeaconMark size={32} />
         <span className="text-2xl font-semibold text-[var(--fg)]">Beacon</span>
       </div>
       <div>
