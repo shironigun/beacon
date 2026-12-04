@@ -131,7 +131,7 @@ card can show the exact WIQL query behind its numbers, so anyone can check a fig
 |---|---|
 | **Implemented** | Live dashboard with Summary, Detail and AI Impact; filters that recompute everything; Show WIQL; offline HTML export; feature areas and products; background refresh with change summary; JSON or PostgreSQL storage; sign-in with admin and user roles; usage logs; sample-data demo with a guided tour |
 | **Noted in the docs as a next step** | Microsoft Entra sign-in in place of the built-in token layer |
-| **Gaps** | No automated tests, no CI and no licence yet |
+| **Gaps** | No automated tests and no CI yet |
 
 ## Get started
 
@@ -152,7 +152,7 @@ More detail: the [handbook](docs/handbook.md) (running, first use, exporting, da
 
 ## License
 
-Beacon has no licence file yet, so all rights are reserved by default. Third-party packages keep their own licences;
+© 2026 Mahmood Ahmad. All rights reserved: no licence is granted ([LICENSE](LICENSE)). Third-party packages keep their own licences;
 the README icons are Material Icons (Apache-2.0) via `@mui/icons-material` (MIT).
 
 ## More from Mahmood
