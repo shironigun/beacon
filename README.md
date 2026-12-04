@@ -3,6 +3,10 @@
 </p>
 
 <p align="center">
+  <a href="https://beacon-demo-2f8e.onrender.com"><img alt="Live demo: open Beacon with sample data and a guided tour" src="https://img.shields.io/badge/%E2%96%B6%20Live%20demo-sample%20data%20%C2%B7%20guided%20tour-f1b14f?style=for-the-badge"></a>
+</p>
+
+<p align="center">
   <img alt="Python 3.11+" src="https://img.shields.io/badge/Python-3.11%2B-4c9be8?style=for-the-badge">
   <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-backend-5db9a4?style=for-the-badge">
   <img alt="React 18" src="https://img.shields.io/badge/React-18-c58af9?style=for-the-badge">
@@ -17,6 +21,7 @@
 </p>
 
 <p align="center">
+  <a href="https://beacon-demo-2f8e.onrender.com"><b>Live demo</b></a> ·
   <a href="#why-beacon"><b>Why</b></a> ·
   <a href="#what-it-does"><b>Features</b></a> ·
   <a href="#how-it-works"><b>How it works</b></a> ·
@@ -130,8 +135,10 @@ card can show the exact WIQL query behind its numbers, so anyone can check a fig
 
 ## Get started
 
-**Try the demo.** Build the web app with `VITE_DEMO=only` (or `on` to offer it beside sign-in), or open the app with
-`?demo`. `render.yaml` deploys the demo as a free static site with no backend and no secrets.
+**Try the live demo.** Open **<https://beacon-demo-2f8e.onrender.com>**: sample data and a guided tour, nothing to
+install and no sign-in. It is the same app built with `VITE_DEMO=only`, which `render.yaml` deploys as a free static
+site with no backend and no secrets. To run the demo yourself, build the web app with `VITE_DEMO=only` (or `on` to
+offer it beside sign-in), or open the app with `?demo`.
 
 **Run it for your team (Windows).** With Python 3.11 to 3.13 installed, double-click `Start Beacon.cmd`. The first
 run installs what it needs, then opens <http://localhost:4317>. Sign in, open **Settings**, paste a token, click
