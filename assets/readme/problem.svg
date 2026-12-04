@@ -11,14 +11,14 @@
 <rect x=".5" y=".5" width="1279" height="391" rx="26" fill="none" stroke="#ffffff" stroke-opacity=".08"/>
 <text x="64" y="66" font-size="14" font-weight="700" letter-spacing="3" fill="#8a9ba3">TODAY</text>
 <rect x="744" y="46" width="24" height="24" rx="5.8" fill="#ffffff"/>
-<g transform="translate(745.44 47.44) scale(0.1056)"><circle cx="100" cy="66" r="46" fill="#ab2121" opacity="0.12"/>
-<path d="M100 66 L24 40 M100 66 L20 86 M100 66 L176 40 M100 66 L180 86" stroke="#ab2121" stroke-width="7" stroke-linecap="round" opacity="0.5"/>
-<path d="M82 178 L89 86 H111 L118 178 Z" fill="#ab2121"/>
+<g transform="translate(745.44 47.44) scale(0.1056)"><circle cx="100" cy="66" r="46" fill="#4c9be8" opacity="0.12"/>
+<path d="M100 66 L24 40 M100 66 L20 86 M100 66 L176 40 M100 66 L180 86" stroke="#4c9be8" stroke-width="7" stroke-linecap="round" opacity="0.5"/>
+<path d="M82 178 L89 86 H111 L118 178 Z" fill="#4c9be8"/>
 <path d="M86 118 H114 M84 150 H116" stroke="#ffffff" stroke-width="9"/>
-<rect x="84" y="56" width="32" height="30" rx="5" fill="#7b1414"/>
+<rect x="84" y="56" width="32" height="30" rx="5" fill="#1e4f86"/>
 <rect x="91" y="62" width="18" height="18" rx="3" fill="#ffe8a3"/>
-<path d="M80 56 L100 36 L120 56 Z" fill="#7b1414"/>
-<rect x="66" y="174" width="68" height="10" rx="5" fill="#7b1414"/></g>
+<path d="M80 56 L100 36 L120 56 Z" fill="#1e4f86"/>
+<rect x="66" y="174" width="68" height="10" rx="5" fill="#1e4f86"/></g>
 <text x="774" y="66" font-size="14" font-weight="700" letter-spacing="3" fill="#f1b14f">WITH BEACON</text>
 <rect x="64" y="96" width="470" height="56" rx="28" fill="#ffffff" fill-opacity=".03" stroke="#ffffff" stroke-opacity=".1"/>
 <circle cx="92" cy="124" r="18" fill="#8a9ba3" fill-opacity=".16"/>

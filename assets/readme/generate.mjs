@@ -40,10 +40,10 @@ const FEATURES = [
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const icon = (name, x, y, size, fill) => `<g transform="translate(${x} ${y}) scale(${size / 24})" fill="${fill}">${ICONS[name].map((d) => `<path d="${d}"/>`).join('')}</g>`;
 // The lighthouse, drawn on a 200 x 200 grid: beam, tower with two white bands, lamp room, roof and base.
-const LH_RED = '#ab2121', LH_DARK = '#7b1414', LH_LAMP = '#ffe8a3';
-const lighthouse = `<circle cx="100" cy="66" r="46" fill="${LH_RED}" opacity="0.12"/>
-<path d="M100 66 L24 40 M100 66 L20 86 M100 66 L176 40 M100 66 L180 86" stroke="${LH_RED}" stroke-width="7" stroke-linecap="round" opacity="0.5"/>
-<path d="M82 178 L89 86 H111 L118 178 Z" fill="${LH_RED}"/>
+const LH_BLUE = '#4c9be8', LH_DARK = '#1e4f86', LH_LAMP = '#ffe8a3';
+const lighthouse = `<circle cx="100" cy="66" r="46" fill="${LH_BLUE}" opacity="0.12"/>
+<path d="M100 66 L24 40 M100 66 L20 86 M100 66 L176 40 M100 66 L180 86" stroke="${LH_BLUE}" stroke-width="7" stroke-linecap="round" opacity="0.5"/>
+<path d="M82 178 L89 86 H111 L118 178 Z" fill="${LH_BLUE}"/>
 <path d="M86 118 H114 M84 150 H116" stroke="#ffffff" stroke-width="9"/>
 <rect x="84" y="56" width="32" height="30" rx="5" fill="${LH_DARK}"/>
 <rect x="91" y="62" width="18" height="18" rx="3" fill="${LH_LAMP}"/>
