@@ -1,5 +1,5 @@
 import type { Route } from "../state/useRoute";
-import InsightsIcon from "@mui/icons-material/Insights";
+import BeaconMark from "./BeaconMark";
 import BarChartIcon from "@mui/icons-material/BarChart";
 import TableRowsIcon from "@mui/icons-material/TableRows";
 import AutoAwesomeIcon from "@mui/icons-material/AutoAwesome";
@@ -24,7 +24,7 @@ export function SideNav(props: {
       {/* Brand */}
       <div className="px-4 pt-4 pb-3 border-b border-[var(--border)]">
         <div className="flex items-center gap-2">
-          <InsightsIcon style={{ color: "var(--primary)", fontSize: 20 }} />
+          <BeaconMark size={20} />
           <span className="text-sm font-bold text-[var(--fg)]">Beacon</span>
         </div>
         {props.project && (

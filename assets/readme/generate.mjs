@@ -5,8 +5,8 @@
 // Pictures first: icons and shapes carry the meaning, and words are labels of one to three words. Explanations
 // belong in the README text, never inside an image.
 //
-// The Beacon mark is the app's own: the Material "Insights" glyph in the dark theme's primary blue, as on the
-// sign-in page (frontend/src/components/Login.tsx) and in the Beacon promo. The colours are the promo's: a dark
+// The Beacon mark is a lighthouse in a white rounded tile, the same drawing as Beacon's portfolio and LinkedIn
+// card (shironigun.github.io, OgPictures.jsx), and the app's own mark (frontend/src/components/BeaconMark.tsx). The colours are the promo's: a dark
 // ground swept by an amber beam, with teal and light text. Icons are Material Icons (filled) from
 // @mui/icons-material, which the app itself uses, stored in icons.json. Every fact drawn here comes from the code.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -39,7 +39,18 @@ const FEATURES = [
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const icon = (name, x, y, size, fill) => `<g transform="translate(${x} ${y}) scale(${size / 24})" fill="${fill}">${ICONS[name].map((d) => `<path d="${d}"/>`).join('')}</g>`;
-const mark = (x, y, size) => icon('Insights', x, y, size, BLUE);
+// The lighthouse, drawn on a 200 x 200 grid: beam, tower with two white bands, lamp room, roof and base.
+const LH_RED = '#ab2121', LH_DARK = '#7b1414', LH_LAMP = '#ffe8a3';
+const lighthouse = `<circle cx="100" cy="66" r="46" fill="${LH_RED}" opacity="0.12"/>
+<path d="M100 66 L24 40 M100 66 L20 86 M100 66 L176 40 M100 66 L180 86" stroke="${LH_RED}" stroke-width="7" stroke-linecap="round" opacity="0.5"/>
+<path d="M82 178 L89 86 H111 L118 178 Z" fill="${LH_RED}"/>
+<path d="M86 118 H114 M84 150 H116" stroke="#ffffff" stroke-width="9"/>
+<rect x="84" y="56" width="32" height="30" rx="5" fill="${LH_DARK}"/>
+<rect x="91" y="62" width="18" height="18" rx="3" fill="${LH_LAMP}"/>
+<path d="M80 56 L100 36 L120 56 Z" fill="${LH_DARK}"/>
+<rect x="66" y="174" width="68" height="10" rx="5" fill="${LH_DARK}"/>`;
+const mark = (x, y, size) => `<rect x="${x}" y="${y}" width="${size}" height="${size}" rx="${(size * 0.24).toFixed(1)}" fill="#ffffff"/>
+<g transform="translate(${x + size * 0.06} ${y + size * 0.06}) scale(${(size * 0.88 / 200).toFixed(4)})">${lighthouse}</g>`;
 // The promo's world: a dark dotted board swept by one amber beam.
 const frame = (id, w, h, r = 26) => `<defs>
   <linearGradient id="${id}-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${GROUND}"/><stop offset="1" stop-color="#132029"/></linearGradient>
@@ -81,7 +92,7 @@ ${icon(ic, cx + 12, 309, 22, AMBER)}<text x="${cx + 42}" y="326" font-size="15" 
   const closed = [[0, 84], [1, 72], [2, 64], [3, 58], [4, 44], [5, 42], [6, 30], [7, 28]];
   const line = (pts) => pts.map(([i, y]) => `${px + 32 + i * 46},${py + 112 + y}`).join(' ');
   const bars = [0.86, 0.64, 0.48, 0.3].map((f, i) => `<rect x="${px + 32}" y="${py + 236 + i * 26}" width="${(pw - 64) * f}" height="14" rx="7" fill="${[TEAL, BLUE, AMBER, MUTED][i]}" fill-opacity="${i === 3 ? '.5' : '.85'}"/>`).join('\n');
-  return svg(W, H, 'Beacon: the Insights mark and the line "Board analytics that follow your filters", the five filters, and a dashboard with stat tiles, a created versus closed trend and feature-area bars', `${frame('hero', W, H, 30)}
+  return svg(W, H, 'Beacon: the lighthouse mark and the line "Board analytics that follow your filters", the five filters, and a dashboard with stat tiles, a created versus closed trend and feature-area bars', `${frame('hero', W, H, 30)}
 ${mark(70, 74, 88)}
 <text x="172" y="148" font-size="80" font-weight="800" letter-spacing="-1" fill="${INK}">Beacon</text>
 <rect x="176" y="168" width="290" height="6" rx="3" fill="${AMBER}"/>
@@ -191,7 +202,21 @@ ${right.map(([ic, t, s, c], i) => node(rx, ry(i), ic, t, s, c)).join('\n')}`);
 }
 
 const write = (rel, text) => { const p = join(HERE, rel); mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, text); };
+// ---- Social preview (1280 x 640): the hero, inset on the board, with the live demo underneath ----
+// GitHub and link unfurls want a PNG: render it with any headless browser, for example
+//   npx playwright screenshot --viewport-size=1280,640 file://$PWD/assets/readme/social-preview.svg assets/readme/social-preview.png
+function socialPreview() {
+  const W = 1280, H = 640;
+  const inner = hero().replace(/^[\s\S]*?<\/title>\n/, '').replace(/<\/svg>\s*$/, '');
+  return svg(W, H, 'Beacon: board analytics that follow your filters. Live demo at beacon-demo-2f8e.onrender.com', `<rect width="${W}" height="${H}" fill="${GROUND}"/>
+<defs><pattern id="sp-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#ffffff" fill-opacity=".06"/></pattern></defs>
+<rect width="${W}" height="${H}" fill="url(#sp-dots)"/>
+<svg x="40" y="80" width="1200" height="431" viewBox="0 0 1280 460">${inner}</svg>
+<text x="640" y="556" text-anchor="middle" font-size="22" font-weight="600" fill="${MUTED}"><tspan fill="${AMBER}" font-weight="700">beacon-demo-2f8e.onrender.com</tspan>  ·  Azure DevOps  ·  every number follows your filters  ·  offline export</text>`);
+}
+
 write('hero.svg', hero());
+write('social-preview.svg', socialPreview());
 write('problem.svg', problem());
 write('flow.svg', flow());
 write('architecture.svg', architecture());
