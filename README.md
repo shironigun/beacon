@@ -1,151 +1,153 @@
-# Beacon
+<p align="center">
+  <img src="assets/readme/hero.svg" alt="Beacon: board analytics that follow your filters. Five filter chips (Timeframe, Type, Member, State, Product) above a dashboard of tiles, a trend line and bars" width="100%">
+</p>
 
-A performance dashboard and report generator for a support board in **Azure DevOps** (any
-project and area path you configure). Beacon pulls the whole board once, then lets you
-filter by member, timeframe, type, and state — and **every number recomputes from the filtered
-set**, so the Type toggle, timeframe, and member selection all actually change the data. When
-you're happy with a view, download it as a single self-contained HTML file that opens offline
-with the filters still working.
+<p align="center">
+  <img alt="Python 3.11+" src="https://img.shields.io/badge/Python-3.11%2B-4c9be8?style=for-the-badge">
+  <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-backend-5db9a4?style=for-the-badge">
+  <img alt="React 18" src="https://img.shields.io/badge/React-18-c58af9?style=for-the-badge">
+  <img alt="Azure DevOps" src="https://img.shields.io/badge/Azure%20DevOps-integrated-f1b14f?style=for-the-badge">
+</p>
 
-## Running it
+<p align="center">
+  <a href="#how-it-works"><img alt="Metrics computed in the browser" src="https://img.shields.io/badge/metrics-computed%20in%20the%20browser-4c9be8"></a>
+  <a href="#what-it-does"><img alt="Offline HTML export" src="https://img.shields.io/badge/export-offline%20HTML-f2876b"></a>
+  <a href="#what-it-does"><img alt="AI optional, Claude" src="https://img.shields.io/badge/AI-optional%20(Claude)-c58af9"></a>
+  <a href="#security-and-data"><img alt="Secrets never exported" src="https://img.shields.io/badge/secrets-never%20exported-5db9a4"></a>
+</p>
 
-**Double-click `Start Beacon.cmd`.** On first run it builds a Python environment and installs
-dependencies (one time, ~1 minute), then starts the server and opens
-<http://localhost:4317> in your browser. To stop it, close the console window.
+<p align="center">
+  <a href="#why-beacon"><b>Why</b></a> ·
+  <a href="#what-it-does"><b>Features</b></a> ·
+  <a href="#how-it-works"><b>How it works</b></a> ·
+  <a href="#architecture"><b>Architecture</b></a> ·
+  <a href="#security-and-data"><b>Security</b></a> ·
+  <a href="#maturity-and-roadmap"><b>Roadmap</b></a> ·
+  <a href="#get-started"><b>Get started</b></a>
+</p>
 
-There is no command line to learn — refresh, filter, and download are all buttons.
+**Beacon** is a board analytics dashboard for teams that track issues in Azure DevOps. Operations, support and
+product owners use it to see how a board is really doing, by platform module, by the integrations and partner
+systems tickets depend on, and by the people who handle them. Beacon pulls the board once; after that **every
+number recomputes from whatever you filter**, and any view can be saved as one HTML file that still works offline.
 
-### Requirements
+## Why Beacon
 
-- **Python 3.11+** on your PATH (for the backend service).
-- A modern browser.
-- Node.js is **only** needed if you change the frontend and want to rebuild it — the built UI
-  is shipped in `frontend/dist/`, so end users never touch Node.
+<p align="center">
+  <img src="assets/readme/problem.svg" alt="Before: spreadsheets by hand, filters that change nothing, numbers no one can trace, meetings spent building. With Beacon: a live board dashboard, every number refilters, WIQL behind every card, meetings spent deciding" width="100%">
+</p>
 
-## First use
+Board reporting usually means exporting to a spreadsheet and rebuilding the same charts each week. The report Beacon
+replaced had a quieter problem: it aggregated on the server, so its Type toggle changed nothing. Beacon keeps the raw
+tickets and derives every figure from the filtered set in your browser, so a filter always changes the data. Each
+card can show the exact WIQL query behind its numbers, so anyone can check a figure in Azure DevOps.
 
-1. Click **⚙ Settings**.
-2. Under **Azure DevOps connection**, confirm the organization, project, and area path. Paste a
-   **Personal Access Token** (Work Items → Read) if one isn't already picked up from the
-   `ADOACCESS_PAT` environment variable. The token is stored locally in `data/settings.json`
-   and masked in the UI.
-3. Click **Test** to confirm the connection, then **Refresh from ADO** to pull the board.
-4. Close Settings. The dashboard populates.
+## What it does
 
-Everything else in Settings — the support roster, which work-item types count as Defect vs
-Support, how each workflow state maps to Open/Closed, and the feature-area rules — is editable
-and persisted.
+<table>
+  <tr>
+    <td width="50%"><img src="assets/readme/cards/filters.svg" alt="Filters: every number follows them. Timeframe, Type, Member, State, Product" width="100%"><br><sub>Timeframe, type, member and role, state and product; the whole page recomputes on each change.</sub></td>
+    <td width="50%"><img src="assets/readme/cards/summary.svg" alt="Summary: open, closed and time to close. Headline, Trend, Members, Areas, Products" width="100%"><br><sub>Open and closed counts, mean and median time to close, created versus closed over time.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="assets/readme/cards/detail.svg" alt="Ticket detail: every ticket, searchable. Search, Filter, Open in ADO" width="100%"><br><sub>Every ticket behind the numbers, with a link straight to the work item.</sub></td>
+    <td width="50%"><img src="assets/readme/cards/ai.svg" alt="AI Impact: themes, risks and wins. Filtered tickets go to Claude, which returns themes, risks and wins" width="100%"><br><sub>An executive summary of the filtered tickets, run only when you ask and reused for the same tickets and model.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="assets/readme/cards/export.svg" alt="Offline export: one HTML file, filters included. Your view becomes one file that works offline and holds no secrets" width="100%"><br><sub>The snapshot and your filters in one file; it opens without a server and leaves out every secret.</sub></td>
+    <td width="50%"><img src="assets/readme/cards/setup.svg" alt="Setup and roles: configured in the app, not in code. Connect, Roster, States, Areas, Roles" width="100%"><br><sub>Connection, roster, type and state mapping, feature areas and products are all edited in Settings.</sub></td>
+  </tr>
+</table>
 
-## What you can answer
+| Page | What you get |
+|---|---|
+| **Summary** | Headline tiles, the trend chart, the member table, feature-area bars (with an Unclassified row so gaps stay visible) and the per-product breakdown |
+| **Detail** | The filtered tickets as a searchable table |
+| **AI Impact** | Executive summary, themes, risks and wins. With no AI provider set up, a deterministic summary takes its place |
+| **Settings** | Azure DevOps connection, support roster, work types and states, feature areas, products, AI provider |
+| **Users** *(admins)* | Add and remove users, set roles, reset passwords |
+| **Usage logs** *(admins)* | Each AI run, with tokens and an estimated cost when it went through the API |
 
-- **How many tickets are open / closed** right now, for any slice.
-- **Average and median time to close**, and **average age of open tickets** (median sits beside
-  mean because a few very old items skew the average).
-- **Created vs closed over time**, with a net-backlog line.
-- **Who created / closed / currently owns** tickets (the member table; role selector in the
-  filter bar).
-- **Feature-area breakdown**, including an explicit Unclassified row so coverage gaps stay
-  visible.
-- **AI impact analysis** (optional) — executive summary, themes, risks & wins. Two ways to
-  power it, chosen in Settings:
-  - **API key** — paste a Claude API key.
-  - **Local Claude CLI** — no key needed; Beacon shells out to the `claude` CLI already
-    installed and signed in on this machine.
+## How it works
 
-  Pick a model (each option shows its max output; models that offer more than one context
-  window, like Sonnet's 200K / 1M, add a selector). In **Local Claude CLI** mode a **Reasoning
-  effort** control (Low / Medium / High / xHigh / Max) is passed straight to the CLI's
-  `--effort` flag. With no provider configured it still falls back to a deterministic summary,
-  so the section never blocks the dashboard.
+<p align="center">
+  <img src="assets/readme/flow.svg" alt="Once, on the server: Azure DevOps, Refresh, Normalise, Snapshot. Every click, in your browser: Filter, Compute, Dashboard" width="100%">
+</p>
 
-Each card has a **Show WIQL** button that emits the exact Azure DevOps query behind its
-numbers. See [`docs/QUERIES.md`](docs/QUERIES.md) for the five common "how do I run this"
-questions and their queries.
-
-## Exporting
-
-Click **⭳ Download HTML**. The current snapshot and your current filters are embedded into one
-HTML file. Open it later with no server running — it boots read-only, and the Type / timeframe /
-member / state filters still recompute every number offline. Secrets (PAT, API key) are never
-included in the export.
+- **One pull.** Refresh runs a WIQL query, fetches the work items in batches, normalises them and saves a snapshot.
+  It runs in the background with a progress bar and reports what changed.
+- **Numbers in the browser.** Every displayed figure comes from `frontend/src/lib/metrics.ts` over the filtered
+  tickets. Nothing is pre-aggregated, which is the rule that keeps the filters honest.
+- **Traceable.** **Show WIQL** on a card gives the Azure DevOps query behind it;
+  [docs/QUERIES.md](docs/QUERIES.md) answers the common "how do I run this" questions.
+- **Fresh or flagged.** The freshness marker turns red when the snapshot is more than a day old.
+- **AI on demand.** AI Impact runs only when you click it. Results are cached by the set of ticket ids and the model
+  settings, so reopening the same view reuses the answer.
 
 ## Architecture
 
-```
-Refresh → POST /api/refresh → ado.py (WIQL → workitemsbatch) → normalize.py
-        → data/snapshot.json → GET /api/snapshot → React app
-        → all filtering & aggregation client-side in lib/metrics.ts
-```
+<p align="center">
+  <img src="assets/readme/architecture.svg" alt="Beacon, FastAPI on Python 3.11+, at the centre. The web app (React 18 in one file) calls it over /api with a JWT. Around it: storage (JSON or PostgreSQL 16), Azure DevOps (WIQL and batch), Claude (API key or CLI) and the offline report (one HTML file)" width="100%">
+</p>
 
-Server-side aggregation is deliberately avoided: the earlier report's central bug was
-pre-aggregating on the server, so its Type toggle changed nothing. In Beacon every displayed
-number derives from `metrics.ts` over the currently filtered array — that single rule is what
-makes the filters real.
+| Part | What it does |
+|---|---|
+| `backend/app/main.py` | FastAPI app: 18 API routes, and it serves the built web app |
+| `ado.py` · `normalize.py` | Azure DevOps client (WIQL, then batched work-item reads) and the mapping to Beacon's ticket model |
+| `store.py` · `db.py` | Settings, snapshot and AI cache in JSON files under `data/`, or in PostgreSQL when `BEACON_DATABASE_URL` is set |
+| `auth.py` | Sign-in with JWTs, PBKDF2 password hashes, admin and user roles |
+| `ai.py` · `prompts.py` | AI Impact through the Claude API or the local Claude CLI, with a deterministic fallback |
+| `export.py` | Builds the single offline HTML file |
+| `frontend/` | React 18, TypeScript, Tailwind, MUI icons and Recharts, bundled into one file by `vite-plugin-singlefile`. The same bundle serves the live dashboard and the export |
 
-- **Backend** — Python · FastAPI · httpx · pydantic (+ anthropic for the optional AI layer).
-- **Frontend** — Vite · React · TypeScript · Tailwind · Recharts, bundled to one file by
-  `vite-plugin-singlefile`. The same bundle serves the live dashboard and the export.
+**Key decisions**
 
-### Developing the frontend
+- **No server-side aggregation.** The server stores and serves tickets; only the browser computes numbers.
+- **One bundle for both modes.** The live app and the offline report are the same build, so they cannot drift apart.
+- **Storage that scales down.** JSON files for one person on a laptop, PostgreSQL 16 for a hosted team, chosen by
+  one environment variable. Beacon creates its own table on first start.
+- **AI is optional.** The dashboard never waits on a model, and every AI run appears in the usage log.
 
-```bash
-cd frontend
-npm install
-npm run dev      # Vite dev server on :5173, proxies /api to :4317
-npm run build    # rebuilds frontend/dist/ (commit the result)
-```
+## Security and data
 
-## Data & secrets
+- **Sign-in on every call.** Every API call except sign-in and the health check needs a valid token. Set `BEACON_JWT_SECRET` in production; locally a
+  random secret is generated and kept in `data/`.
+- **Two roles.** Admins manage users, see usage logs and set the Claude API key; users get everything else. The last
+  admin cannot be deleted.
+- **Least privilege for Azure DevOps.** The personal access token needs Work Items (Read) only. Beacon warns a week
+  before it expires, and it can come from `ADOACCESS_PAT` instead of the UI.
+- **Secrets stay put.** The token and the Claude key are masked in the UI and never written into an export. The
+  Claude key can come from `CLAUDE_API_KEY` so it never appears in the UI at all.
+- **Local data stays local.** Runtime files live in `data/`, which is git-ignored.
 
-Everything runtime lives under `data/` (git-ignored): `settings.json`, `snapshot.json`,
-`ai-cache.json`. The location is overridable with `BEACON_DATA_DIR`. The PAT can also come from
-the `ADOACCESS_PAT` environment variable. Neither the PAT nor the Claude API key is ever written
-into an exported report.
+## Maturity and roadmap
 
-## Deploying
+| Stage | Capabilities |
+|---|---|
+| **Implemented** | Live dashboard with Summary, Detail and AI Impact; filters that recompute everything; Show WIQL; offline HTML export; feature areas and products; background refresh with change summary; JSON or PostgreSQL storage; sign-in with admin and user roles; usage logs; sample-data demo with a guided tour |
+| **Noted in the docs as a next step** | Microsoft Entra sign-in in place of the built-in token layer |
+| **Gaps** | No automated tests, no CI and no licence yet |
 
-Hosting setup is in [docs/DEPLOY.md](docs/DEPLOY.md). Any host that runs a Python web app
-plus Postgres works.
+## Get started
 
-### Database (Postgres)
+**Try the demo.** Build the web app with `VITE_DEMO=only` (or `on` to offer it beside sign-in), or open the app with
+`?demo`. `render.yaml` deploys the demo as a free static site with no backend and no secrets.
 
-By default Beacon stores everything in JSON files under `data/` — great for local use, but a
-hosted platform's filesystem is ephemeral, so a deployment points at Postgres instead:
+**Run it for your team (Windows).** With Python 3.11 to 3.13 installed, double-click `Start Beacon.cmd`. The first
+run installs what it needs, then opens <http://localhost:4317>. Sign in, open **Settings**, paste a token, click
+**Test**, then **Refresh from ADO**.
 
-- Set **`BEACON_DATABASE_URL`** to a standard connection string, e.g.
-  `postgresql://USER:PASSWORD@HOST:5432/DBNAME?sslmode=require`.
-- Any Postgres works (your host's managed Postgres, or a provider like **Neon**); version **16** is
-  what's tested.
-- Beacon creates its own table (`app_state`) on first boot and seeds settings + the bootstrap
-  admin automatically — no migration or SQL to run. (Requires `psycopg`, already in
-  `requirements.txt`.)
-- With no `BEACON_DATABASE_URL`, the file store is used — nothing changes for local dev.
-- **Local Postgres (to match hosted):** run `docker compose -f docker-compose.dev.yml up -d`, then
-  copy `backend/.env.example` to `backend/.env`. That gives each dev their own `beacon` database
-  on port 5434. If the backend hangs at startup with "password authentication failed", the URL
-  is pointing at some other Postgres on that port: check the port with `docker ps`.
+**Host it.** [docs/DEPLOY.md](docs/DEPLOY.md) covers the build and start commands, the environment variables and the
+PostgreSQL setup.
 
-Note: documents are read-modify-write JSON blobs, which is safe for Beacon's low write volume
-(a handful of users); it's durability + shared state you're getting, not high-concurrency OLTP.
+More detail: the [handbook](docs/handbook.md) (running, first use, exporting, data, deployment, roles),
+[Setup.md](Setup.md) (a new machine, end to end) and [docs/QUERIES.md](docs/QUERIES.md).
 
-### Authentication & roles
+## License
 
-Beacon has a built-in login (JWT). Every API call requires a valid token, and the UI shows a
-sign-in screen until you log in. Tokens are signed with `BEACON_JWT_SECRET` (set it in prod so
-tokens stay valid across restarts/instances; locally a random secret is generated and persisted
-to `data/.jwt-secret`). Passwords are PBKDF2-hashed in `data/users.json` — no plaintext, no
-external dependency. *(This is a stopgap; Microsoft Entra token validation can replace the token
-layer later without changing callers.)*
+Beacon has no licence file yet, so all rights are reserved by default. Third-party packages keep their own licences;
+the README icons are Material Icons (Apache-2.0) via `@mui/icons-material` (MIT).
 
-**First admin:** on first boot with no users, Beacon creates an admin from `BEACON_ADMIN_USER` /
-`BEACON_ADMIN_PASSWORD`. If no password is set, it generates one and writes it to
-`data/initial-admin-password.txt` (and the server log) — log in and change it.
+---
 
-**Two roles:**
-- **admin** — sets the Claude API key, sees the **Usage logs** tab, and manages users (**Users**
-  tab: add/remove users, set roles, reset passwords). The last admin can't be deleted.
-- **user** — everything else: dashboards, filters, all other settings, export. The API-key field
-  shows "managed by an admin" and the backend rejects key changes from non-admins.
-
-The Claude key is best set via `CLAUDE_API_KEY` (env) so it never appears in the UI at all.
-
+<p align="center"><sub>Built and maintained by <a href="https://github.com/shironigun">shironigun</a> · Beacon, part of the same portfolio as <a href="https://github.com/shironigun/Redline">Redline</a> and the <a href="https://github.com/shironigun/marketplace">shironigun marketplace</a></sub></p>

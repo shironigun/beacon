@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="460" viewBox="0 0 1280 460" role="img" aria-label="Beacon: the Insights mark and the line &quot;Board analytics that follow your filters&quot;, the five filters, and a dashboard with stat tiles, a created versus closed trend and feature-area bars" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">
+<title>Beacon: the Insights mark and the line &quot;Board analytics that follow your filters&quot;, the five filters, and a dashboard with stat tiles, a created versus closed trend and feature-area bars</title>
+<defs>
+  <linearGradient id="hero-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d151b"/><stop offset="1" stop-color="#132029"/></linearGradient>
+  <radialGradient id="hero-beam" cx="1" cy="0" r="0.95"><stop offset="0" stop-color="#f1b14f" stop-opacity=".2"/><stop offset="1" stop-color="#f1b14f" stop-opacity="0"/></radialGradient>
+  <pattern id="hero-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#ffffff" fill-opacity=".07"/></pattern>
+</defs>
+<rect width="1280" height="460" rx="30" fill="url(#hero-bg)"/>
+<rect width="1280" height="460" rx="30" fill="url(#hero-dots)"/>
+<rect width="1280" height="460" rx="30" fill="url(#hero-beam)"/>
+<rect x=".5" y=".5" width="1279" height="459" rx="30" fill="none" stroke="#ffffff" stroke-opacity=".08"/>
+<g transform="translate(70 74) scale(3.6666666666666665)" fill="#4c9be8"><path d="M21 8c-1.45 0-2.26 1.44-1.93 2.51l-3.55 3.56c-.3-.09-.74-.09-1.04 0l-2.55-2.55C12.27 10.45 11.46 9 10 9c-1.45 0-2.27 1.44-1.93 2.52l-4.56 4.55C2.44 15.74 1 16.55 1 18c0 1.1.9 2 2 2 1.45 0 2.26-1.44 1.93-2.51l4.55-4.56c.3.09.74.09 1.04 0l2.55 2.55C12.73 16.55 13.54 18 15 18c1.45 0 2.27-1.44 1.93-2.52l3.56-3.55c1.07.33 2.51-.48 2.51-1.93 0-1.1-.9-2-2-2"/><path d="m15 9 .94-2.07L18 6l-2.06-.93L15 3l-.92 2.07L12 6l2.08.93zM3.5 11 4 9l2-.5L4 8l-.5-2L3 8l-2 .5L3 9z"/></g>
+<text x="172" y="148" font-size="80" font-weight="800" letter-spacing="-1" fill="#ffffff">Beacon</text>
+<rect x="176" y="168" width="290" height="6" rx="3" fill="#f1b14f"/>
+<text x="72" y="250" font-size="29" font-weight="500" fill="#c9d4d9">Board analytics that follow your filters.</text>
+<rect x="72" y="300" width="133.60000000000002" height="40" rx="20" fill="#f1b14f" fill-opacity=".1" stroke="#f1b14f" stroke-opacity=".55"/>
+<g transform="translate(84 309) scale(0.9166666666666666)" fill="#f1b14f"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2M12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8"/><path d="M12.5 7H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></g><text x="114" y="326" font-size="15" font-weight="600" fill="#c9d4d9">Timeframe</text>
+<rect x="215.60000000000002" y="300" width="91.6" height="40" rx="20" fill="#f1b14f" fill-opacity=".1" stroke="#f1b14f" stroke-opacity=".55"/>
+<g transform="translate(227.60000000000002 309) scale(0.9166666666666666)" fill="#f1b14f"><path d="m12 2-5.5 9h11z"/><path d="M3 13.5h8v8H3z"/></g><text x="257.6" y="326" font-size="15" font-weight="600" fill="#c9d4d9">Type</text>
+<rect x="317.20000000000005" y="300" width="108.4" height="40" rx="20" fill="#f1b14f" fill-opacity=".1" stroke="#f1b14f" stroke-opacity=".55"/>
+<g transform="translate(329.20000000000005 309) scale(0.9166666666666666)" fill="#f1b14f"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4m0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4"/></g><text x="359.20000000000005" y="326" font-size="15" font-weight="600" fill="#c9d4d9">Member</text>
+<rect x="435.6" y="300" width="100" height="40" rx="20" fill="#f1b14f" fill-opacity=".1" stroke="#f1b14f" stroke-opacity=".55"/>
+<g transform="translate(447.6 309) scale(0.9166666666666666)" fill="#f1b14f"><path d="M17 7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h10c2.76 0 5-2.24 5-5s-2.24-5-5-5m0 8c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3"/></g><text x="477.6" y="326" font-size="15" font-weight="600" fill="#c9d4d9">State</text>
+<rect x="545.6" y="300" width="116.80000000000001" height="40" rx="20" fill="#f1b14f" fill-opacity=".1" stroke="#f1b14f" stroke-opacity=".55"/>
+<g transform="translate(557.6 309) scale(0.9166666666666666)" fill="#f1b14f"><path d="M20 2H4c-1 0-2 .9-2 2v3.01c0 .72.43 1.34 1 1.69V20c0 1.1 1.1 2 2 2h14c.9 0 2-.9 2-2V8.7c.57-.35 1-.97 1-1.69V4c0-1.1-1-2-2-2m-5 12H9v-2h6zm5-7H4V4h16z"/></g><text x="587.6" y="326" font-size="15" font-weight="600" fill="#c9d4d9">Product</text>
+<rect x="776" y="52" width="440" height="356" rx="22" fill="#0a1116" fill-opacity=".7" stroke="#ffffff" stroke-opacity=".12"/>
+<rect x="796" y="72" width="92" height="66" rx="12" fill="#ffffff" fill-opacity=".05" stroke="#ffffff" stroke-opacity=".1"/>
+<rect x="808" y="86" width="34" height="6" rx="3" fill="#8a9ba3" fill-opacity=".6"/><rect x="808" y="104" width="46" height="14" rx="5" fill="#f1b14f"/>
+<rect x="898" y="72" width="92" height="66" rx="12" fill="#ffffff" fill-opacity=".05" stroke="#ffffff" stroke-opacity=".1"/>
+<rect x="910" y="86" width="34" height="6" rx="3" fill="#8a9ba3" fill-opacity=".6"/><rect x="910" y="104" width="62" height="14" rx="5" fill="#5db9a4"/>
+<rect x="1000" y="72" width="92" height="66" rx="12" fill="#ffffff" fill-opacity=".05" stroke="#ffffff" stroke-opacity=".1"/>
+<rect x="1012" y="86" width="34" height="6" rx="3" fill="#8a9ba3" fill-opacity=".6"/><rect x="1012" y="104" width="46" height="14" rx="5" fill="#4c9be8"/>
+<rect x="1102" y="72" width="92" height="66" rx="12" fill="#ffffff" fill-opacity=".05" stroke="#ffffff" stroke-opacity=".1"/>
+<rect x="1114" y="86" width="34" height="6" rx="3" fill="#8a9ba3" fill-opacity=".6"/><rect x="1114" y="104" width="62" height="14" rx="5" fill="#c58af9"/>
+<path d="M808 264H1184" stroke="#ffffff" stroke-opacity=".1"/>
+<polyline points="808,248 854,236 900,228 946,222 992,208 1038,206 1084,194 1130,192" fill="none" stroke="#5db9a4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="808,234 854,216 900,224 946,202 992,210 1038,194 1084,204 1130,188" fill="none" stroke="#f1b14f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="808" y="288" width="323.36" height="14" rx="7" fill="#5db9a4" fill-opacity=".85"/>
+<rect x="808" y="314" width="240.64000000000001" height="14" rx="7" fill="#4c9be8" fill-opacity=".85"/>
+<rect x="808" y="340" width="180.48" height="14" rx="7" fill="#f1b14f" fill-opacity=".85"/>
+<rect x="808" y="366" width="112.8" height="14" rx="7" fill="#8a9ba3" fill-opacity=".5"/>
+</svg>
