@@ -1,0 +1,75 @@
+name: Bug report
+description: Something in Beacon does not work as documented.
+title: "bug(<area>): <short summary>"
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. **Security problems go through [private reporting](../security/advisories/new), not here.**
+        Do not paste real work items, customer data, tokens, internal URLs or screenshots of real projects. Use illustrative values or the demo data.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Dashboard and stat tiles
+        - Trend chart
+        - Feature areas
+        - Members
+        - Tickets table
+        - Filters
+        - AI Impact
+        - Export and offline report
+        - Azure DevOps connection (WIQL, refresh)
+        - Data health and freshness
+        - Sign-in and roles
+        - Settings and diagnostics
+        - Users and usage
+        - Setup and deployment
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Commit
+      description: The commit you are running (`git rev-parse --short HEAD`).
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "Windows 11, Python 3.12, Node 20, PostgreSQL 16 (or JSON files), browser: Chrome"
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or errors (redacted)
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I removed every real name, work item, URL, token and customer detail from this report.
+          required: true
