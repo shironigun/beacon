@@ -41,7 +41,9 @@ number recomputes from whatever you filter**, and any view can be saved as one H
 
 **Beacon in action** — a board dashboard where every number follows your filters, with the WIQL query behind each card.
 
-<!-- BEACON PROMO: replace this comment line with the https://github.com/user-attachments/assets/... URL (drag beacon-promo.mp4 into this PR's comment box to generate it) -->
+<a href="https://shironigun.github.io/case-studies/beacon"><img src="https://shironigun.github.io/videos/beacon-promo-poster.jpg" alt="Watch the Beacon walkthrough" width="640"></a>
+
+[▶ Play the walkthrough on the case study](https://shironigun.github.io/case-studies/beacon)
 
 ## Why Beacon
 
