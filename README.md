@@ -36,6 +36,13 @@ product owners use it to see how a board is really doing, by platform module, by
 systems tickets depend on, and by the people who handle them. Beacon pulls the board once; after that **every
 number recomputes from whatever you filter**, and any view can be saved as one HTML file that still works offline.
 
+
+## Watch
+
+**Beacon in action** — a board dashboard where every number follows your filters, with the WIQL query behind each card.
+
+<!-- BEACON PROMO: replace this comment line with the https://github.com/user-attachments/assets/... URL (drag beacon-promo.mp4 into this PR's comment box to generate it) -->
+
 ## Why Beacon
 
 <p align="center">
